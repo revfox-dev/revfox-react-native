@@ -25,7 +25,13 @@ Pod::Spec.new do |s|
   # The module's Objective-C++ imports the Swift bridge's generated header.
   s.pod_target_xcconfig = { "DEFINES_MODULE" => "YES" }
 
-  s.dependency "RevFox", "~> 0.1.0"
+  # The RevFox iOS SDK, from its Swift package: CocoaPods trunk no longer takes
+  # new pods. React Native adds the package to the Pods project on install.
+  spm_dependency(s,
+    url: "https://github.com/revfox-dev/revfox-ios.git",
+    requirement: { kind: "upToNextMinorVersion", minimumVersion: "0.1.0" },
+    products: ["RevFox"]
+  )
 
   install_modules_dependencies(s)
 end
