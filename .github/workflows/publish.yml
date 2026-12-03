@@ -1,0 +1,60 @@
+name: publish
+
+# Publishes @revfox/react-native to npm when a tag such as v0.1.1 is pushed. The
+# tag must match `version` in package.json.
+#
+# There are no secrets: npm trusts this workflow through GitHub's OIDC token
+# ("trusted publishing"). Set up once on npmjs.com, under the package's
+# Settings › Trusted Publisher › GitHub Actions: organization revfox-dev,
+# repository revfox-react-native, workflow publish.yml, environment npm. npm
+# only lists that setting for a package that exists, so the first version is
+# published by hand with `npm publish`.
+#
+# The run waits in the `npm` environment for a required reviewer.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm authenticates the run with GitHub's OIDC token
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check the tag matches the version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match version ${version} in package.json."
+            exit 1
+          fi
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Lint, typecheck and test
+        run: |
+          yarn lint
+          yarn typecheck
+          yarn test --maxWorkers=2
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Update npm
+        run: npm install --global npm@^11.5.1
+
+      # `prepare` builds lib/ first. With trusted publishing on a public
+      # repository, npm also attaches provenance.
+      - name: Publish
+        run: npm publish
