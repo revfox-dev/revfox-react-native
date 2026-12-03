@@ -1,0 +1,20 @@
+{
+  "name": "revfox-example-harness",
+  "version": "0.0.1",
+  "private": true,
+  "description": "What the example app needs natively: wiping the SDK's storage, logging next to the native examples, and launch options.",
+  "main": "src/NativeRevFoxExampleHarness.ts",
+  "codegenConfig": {
+    "name": "RevFoxExampleHarnessSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.revfox.example.harness"
+    },
+    "ios": {
+      "modulesProvider": {
+        "RevFoxExampleHarness": "RevFoxExampleHarness"
+      }
+    }
+  }
+}

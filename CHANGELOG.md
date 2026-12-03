@@ -1,0 +1,9 @@
+## Unreleased
+
+* Initial release, wrapping RevFox iOS 0.1.0 and RevFox Android 0.1.0, with the same API as the
+  Flutter plugin: `RevFox.configure`, `logIn` / `logOut`, `getPackage` / `getPackages` /
+  `getProducts`, `purchase` with offers and Android plan changes, `restorePurchases`, observer mode,
+  attribute and integration ID setters, store sheets and messages, and customer update, purchase
+  intent and log listeners.
+* A Turbo Module for the New Architecture, React Native 0.82 and later. Customers report
+  `$sdk_version` as `react-native <version>`.

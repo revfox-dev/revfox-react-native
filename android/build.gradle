@@ -1,0 +1,74 @@
+// The native SDK this module wraps. Published on Maven Central as
+// dev.revfox:revfox-android, and on JitPack as
+// com.github.revfox-dev:revfox-android.
+def revfoxAndroidVersion = "0.1.0"
+
+// Set `revfox.useMavenLocal=true` in the app's android/gradle.properties to
+// build against a local checkout instead, after running
+// `./gradlew :revfox:publishToMavenLocal` in revfox-android.
+def useMavenLocal = (findProperty("revfox.useMavenLocal") ?: "false").toBoolean()
+
+// Set `revfox.useJitPack=true` to take the SDK from JitPack instead of Maven
+// Central. An app must not pull it from both: the two group IDs collide.
+def useJitPack = (findProperty("revfox.useJitPack") ?: "false").toBoolean()
+
+ext.RevFoxReactNative = [
+  minSdkVersion: 24,
+  compileSdkVersion: 36
+]
+
+ext.getExtOrDefault = { prop ->
+  if (rootProject.ext.has(prop)) {
+    return rootProject.ext.get(prop)
+  }
+
+  return RevFoxReactNative[prop]
+}
+
+apply plugin: "com.android.library"
+
+if (project.extensions.findByName("kotlin") == null) {
+  apply plugin: "kotlin-android"
+}
+
+apply plugin: "com.facebook.react"
+
+// The app resolves this module's dependencies with its own repositories, so
+// RevFox's has to be added there as well, not just here.
+rootProject.allprojects {
+  repositories {
+    if (useMavenLocal) {
+      mavenLocal {
+        content { includeGroup("dev.revfox") }
+      }
+    }
+    if (useJitPack) {
+      maven {
+        url "https://jitpack.io"
+        content { includeGroup("com.github.revfox-dev") }
+      }
+    }
+  }
+}
+
+android {
+  namespace "com.revfox.reactnative"
+
+  compileSdkVersion getExtOrDefault("compileSdkVersion")
+
+  defaultConfig {
+    minSdkVersion getExtOrDefault("minSdkVersion")
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+}
+
+dependencies {
+  implementation "com.facebook.react:react-android"
+
+  def group = (useJitPack && !useMavenLocal) ? "com.github.revfox-dev" : "dev.revfox"
+  implementation "${group}:revfox-android:${revfoxAndroidVersion}"
+}
