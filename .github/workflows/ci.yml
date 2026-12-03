@@ -2,10 +2,10 @@ name: CI
 on:
   push:
     branches:
-      - stash
+      - main
   pull_request:
     branches:
-      - stash
+      - main
   merge_group:
     types:
       - checks_requested
