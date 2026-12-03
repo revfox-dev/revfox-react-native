@@ -1,4 +1,8 @@
-## Unreleased
+## 0.1.1
+
+* Published from GitHub Actions, with npm provenance. No changes to the package.
+
+## 0.1.0
 
 * Initial release, wrapping RevFox iOS 0.1.0 and RevFox Android 0.1.0, with the same API as the
   Flutter plugin: `RevFox.configure`, `logIn` / `logOut`, `getPackage` / `getPackages` /

@@ -1,6 +1,6 @@
 {
   "name": "@revfox/react-native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Open-source in-app purchases and subscriptions for React Native, backed by a RevFox backend you run yourself.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
