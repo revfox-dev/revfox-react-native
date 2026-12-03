@@ -5,5 +5,7 @@
   `getProducts`, `purchase` with offers and Android plan changes, `restorePurchases`, observer mode,
   attribute and integration ID setters, store sheets and messages, and customer update, purchase
   intent and log listeners.
+* The RevFox iOS SDK comes from its Swift package on GitHub, through React Native's
+  `spm_dependency`: CocoaPods trunk no longer takes new pods.
 * A Turbo Module for the New Architecture, React Native 0.82 and later. Customers report
   `$sdk_version` as `react-native <version>`.

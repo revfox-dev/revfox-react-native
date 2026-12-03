@@ -7,9 +7,9 @@ A React Native harness for exercising the SDK against a RevFox backend. It mirro
 screen. It uses the same bundle id (`com.revfox.example`) and application id
 (`com.revfox.sample`), so it works against the same backend apps.
 
-It consumes the SDK from `..`, and the native SDKs from sibling checkouts (see
-[CONTRIBUTING.md](../CONTRIBUTING.md)), so local changes to any of the three are picked up on the
-next build. `harness/` is the example's own small native module: it wipes the SDK's storage, logs
+It consumes the SDK from `..`, the iOS SDK from its GitHub tag, and the Android SDK from a sibling
+checkout (see [CONTRIBUTING.md](../CONTRIBUTING.md)), so local changes to the package and the
+Android SDK are picked up on the next build. `harness/` is the example's own small native module: it wipes the SDK's storage, logs
 next to the native examples, and reads launch options.
 
 ## Run the backend

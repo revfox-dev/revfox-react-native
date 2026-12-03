@@ -33,20 +33,13 @@ names, arguments and wire form. Keep them in step.
 
 ## Building the example
 
-Until the native SDKs are on CocoaPods trunk and Maven Central, the example builds against sibling
-checkouts:
-
-```
-revfox/
-├── revfox-android/
-├── revfox-ios/
-└── revfox-react-native/
-```
-
-- **iOS:** `example/ios/Podfile` uses `../revfox-ios` (a sibling of this repository) when it exists,
-  or `REVFOX_IOS_PATH`.
-- **Android:** `example/android/gradle.properties` sets `revfox.useMavenLocal=true`; publish the SDK
-  first with `./gradlew :revfox:publishToMavenLocal` in `revfox-android`.
+- **iOS:** the podspec takes the RevFox iOS SDK as a Swift package, from the
+  [revfox-ios](https://github.com/revfox-dev/revfox-ios) tag it names, through React Native's
+  `spm_dependency`. CocoaPods trunk no longer takes new pods.
+- **Android:** until revfox-android is on Maven Central, the example builds it from a sibling
+  checkout (`revfox/revfox-android` next to `revfox/revfox-react-native`).
+  `example/android/gradle.properties` sets `revfox.useMavenLocal=true`; publish the SDK first with
+  `./gradlew :revfox:publishToMavenLocal` in `revfox-android`.
 
 Then:
 
