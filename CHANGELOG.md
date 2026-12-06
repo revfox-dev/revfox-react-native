@@ -1,3 +1,8 @@
+## 0.1.2
+
+* Android: wraps RevFox Android 0.1.1, which sends a hash of the customer ID to Google Play as the
+  purchase's `obfuscatedAccountId`, so the backend can match Play notifications to the customer.
+
 ## 0.1.1
 
 * Published from GitHub Actions, with npm provenance. No changes to the package.
