@@ -29,7 +29,7 @@ Pod::Spec.new do |s|
   # new pods. React Native adds the package to the Pods project on install.
   spm_dependency(s,
     url: "https://github.com/revfox-dev/revfox-ios.git",
-    requirement: { kind: "upToNextMinorVersion", minimumVersion: "0.1.0" },
+    requirement: { kind: "upToNextMinorVersion", minimumVersion: "0.1.1" },
     products: ["RevFox"]
   )
 

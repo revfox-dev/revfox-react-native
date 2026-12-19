@@ -1,3 +1,8 @@
+## 0.1.3
+
+* Wraps RevFox iOS 0.1.1 and RevFox Android 0.1.2, which connect to the backend over IPv4 when
+  the device has it, so the backend records an IPv4 address instead of IPv6.
+
 ## 0.1.2
 
 * Android: wraps RevFox Android 0.1.1, which sends a hash of the customer ID to Google Play as the

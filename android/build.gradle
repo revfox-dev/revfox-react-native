@@ -1,7 +1,7 @@
 // The native SDK this module wraps. Published on Maven Central as
 // dev.revfox:revfox-android, and on JitPack as
 // com.github.revfox-dev:revfox-android.
-def revfoxAndroidVersion = "0.1.1"
+def revfoxAndroidVersion = "0.1.2"
 
 // Set `revfox.useMavenLocal=true` in the app's android/gradle.properties to
 // build against a local checkout instead, after running
